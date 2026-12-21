@@ -1,0 +1,62 @@
+---
+import {
+  CODE_OF_CONDUCT_URL,
+  CONTRIBUTING_URL,
+  DOCS_URL,
+  GITHUB_URL,
+  LICENSE_URL,
+  SECURITY_URL,
+} from '../config';
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href={DOCS_URL}>Documentation</a></li>
+        <li><a href={GITHUB_URL}>GitHub</a></li>
+        <li><a href={LICENSE_URL}>License</a></li>
+        <li><a href={CONTRIBUTING_URL}>Contributing</a></li>
+        <li><a href={SECURITY_URL}>Security</a></li>
+        <li><a href={CODE_OF_CONDUCT_URL}>Code of Conduct</a></li>
+      </ul>
+    </nav>
+    <p>Hermeto is released under the GPL-3.0-only license.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

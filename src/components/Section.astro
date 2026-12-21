@@ -1,0 +1,29 @@
+---
+// A page section with a heading. `id` is used for the heading anchor and
+// aria-labelledby, so each section is a labelled landmark-like region.
+interface Props {
+  id: string;
+  title: string;
+  alt?: boolean;
+}
+
+const { id, title, alt = false } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section id={id} class:list={['section', { alt }]} aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId}>{title}</h2>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .alt {
+    background: var(--color-bg-alt);
+  }
+</style>

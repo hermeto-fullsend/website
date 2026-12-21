@@ -1,0 +1,414 @@
+---
+// Landing page. All copy is taken from the upstream README:
+// https://github.com/hermetoproject/hermeto/blob/main/README.md
+// Do not add claims that cannot be traced to the README or the docs.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import logo from '../assets/logo.png';
+import Button from '../components/Button.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import Section from '../components/Section.astro';
+import { DOCS_URL, GITHUB_URL } from '../config';
+import { packageManagers, type PackageManager } from '../data/package-managers';
+
+const aliasSnippet = String.raw`alias hermeto='podman run \
+  --rm -ti -v "$PWD:$PWD:z" -w "$PWD" \
+  ghcr.io/hermetoproject/hermeto:latest'`;
+
+// Commands for the four workflow steps, as given in the upstream README.
+const fetchDepsSnippet = String.raw`hermeto fetch-deps \
+  --source ./my-repo \
+  --output ./hermeto-output \
+  '{"path": ".", "type": "gomod"}'`;
+const generateEnvSnippet = String.raw`hermeto generate-env \
+  ./hermeto-output \
+  -o ./hermeto.env \
+  --for-output-dir /tmp/hermeto-output`;
+const injectFilesSnippet = String.raw`hermeto inject-files \
+  ./hermeto-output \
+  --for-output-dir /tmp/hermeto-output`;
+const buildSnippet = String.raw`podman build . \
+  --volume "$(realpath ./hermeto-output)":/tmp/hermeto-output:Z \
+  --volume "$(realpath ./hermeto.env)":/tmp/hermeto.env:Z \
+  --network none \
+  --tag my-app`;
+
+// Group package managers by ecosystem, keeping the order of the data file.
+const ecosystems: { ecosystem: string; managers: PackageManager[] }[] = [];
+for (const pm of packageManagers) {
+  const group = ecosystems.find((g) => g.ecosystem === pm.ecosystem);
+  if (group) group.managers.push(pm);
+  else ecosystems.push({ ecosystem: pm.ecosystem, managers: [pm] });
+}
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1 id="hero-heading">Hermeto</h1>
+        <p class="tagline">
+          Pre-fetch dependencies for{' '}
+          <a href="https://slsa.dev/spec/v0.1/requirements#hermetic">hermetic</a>, network-isolated
+          container builds
+        </p>
+        <p class="lede">
+          Without network isolation, builds can silently pull tampered packages, produce
+          unreproducible artifacts, or accidentally hide dependencies in your audit trail.
+          Hermeto closes that gap: it pre-fetches your project's dependencies and produces
+          accurate SBOMs from them.
+        </p>
+        <div class="actions">
+          <Button href={DOCS_URL}>Get started</Button>
+          <Button href={GITHUB_URL} variant="secondary">GitHub</Button>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <Image src={logo} alt="" width={320} loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <Section id="why" title="Why Hermeto">
+    <ul class="cards features">
+      <li class="card">
+        <h3>Accurate SBOMs</h3>
+        <p>
+          Generates <a href="https://cyclonedx.org/docs/1.6/json">CycloneDX v1.6</a> or{' '}
+          <a href="https://spdx.github.io/spdx-spec/v2.3/">SPDX v2.3</a> manifests covering
+          every prefetched dependency.
+        </p>
+      </li>
+      <li class="card">
+        <h3>No arbitrary code execution</h3>
+        <p>
+          Dependencies are fetched without running untrusted code, keeping the build supply
+          chain safe.
+        </p>
+      </li>
+      <li class="card">
+        <h3>Configurable</h3>
+        <p>
+          Tunable via YAML config files or <code>HERMETO_</code> environment variables.
+        </p>
+      </li>
+    </ul>
+  </Section>
+
+  <Section id="package-managers" title="Supported package managers" alt>
+    <p class="intro">
+      Dedicated backends read your project's existing lockfiles. Without one, the generic
+      fetcher can pre-fetch arbitrary URLs, but you must create and maintain the{' '}
+      <code>artifacts.lock.yaml</code> file yourself.
+    </p>
+    <ul class="pm-grid">
+      {
+        ecosystems.map((group) => (
+          <li class="pm-group">
+            <h3>{group.ecosystem}</h3>
+            <ul class="pm-list">
+              {group.managers.map((pm) => (
+                <li class="pm">
+                  <span class="pm-name">{pm.name}</span>
+                  {pm.note && <span class="pm-note">{pm.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="quick-start" title="Quick start">
+    <div class="prose">
+      <p>
+        Hermeto is distributed as a container image <code>ghcr.io/hermetoproject/hermeto</code>.
+        Optionally set up an alias:
+      </p>
+      <CodeBlock code={aliasSnippet} label="Hermeto alias command" />
+      <p class="steps-intro">The typical workflow has four steps:</p>
+      <ol class="steps">
+        <li>
+          <strong>Pre-fetch dependencies.</strong> The output directory contains the downloaded
+          dependencies and a generated SBOM.
+          <CodeBlock code={fetchDepsSnippet} label="Pre-fetch dependencies command" />
+        </li>
+        <li>
+          <strong>Generate environment variables.</strong> This lets your package manager find the
+          cached dependencies.
+          <CodeBlock code={generateEnvSnippet} label="Generate environment variables command" />
+        </li>
+        <li>
+          <strong>Inject project files.</strong> This applies the configuration files or lockfile
+          adjustments some package managers need.
+          <CodeBlock code={injectFilesSnippet} label="Inject project files command" />
+        </li>
+        <li>
+          <strong>Build with network isolation</strong>, for example with{' '}
+          <code>podman build --network none</code>, mounting the output directory and the env
+          file.
+          <CodeBlock code={buildSnippet} label="Network-isolated build command" />
+          <p>
+            Inside the Dockerfile, run <code>. /tmp/hermeto.env</code> before your package manager
+            commands.
+          </p>
+        </li>
+      </ol>
+      <p><a href={DOCS_URL}>Read the documentation</a> for the full commands and options.</p>
+    </div>
+  </Section>
+
+  <Section id="fit" title="Is Hermeto right for you?" alt>
+    <div class="fit">
+      <div class="card">
+        <h3>When Hermeto fits</h3>
+        <ul class="checklist">
+          <li>
+            <strong>Defined</strong>: dependencies are explicitly declared, typically in a
+            lockfile or equivalent input file.
+          </li>
+          <li>
+            <strong>Reproducible</strong>: every dependency, including transitive ones, is
+            pinned to an exact version.
+          </li>
+          <li>
+            <strong>Secure</strong>: when your package manager supports expected checksums,
+            they are declared so Hermeto can verify downloads.
+          </li>
+        </ul>
+        <p class="note">
+          You need a git repository with committed lockfiles and a container runtime (Podman or
+          Docker).
+        </p>
+      </div>
+      <div class="callout">
+        <h3>When Hermeto isn't a fit</h3>
+        <p>
+          Your build resolves or fetches dependencies over the network at compile time.
+          Hermeto requires all dependencies to be declared and pinned up front.
+        </p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-16) var(--space-12);
+    background: linear-gradient(var(--color-bg-alt), var(--color-bg));
+  }
+
+  /* On narrow screens the logo sits centered above the text. */
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-8);
+  }
+
+  .hero-logo {
+    order: -1;
+    align-self: center;
+    width: 9rem;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1 1 24rem;
+    }
+
+    .hero-logo {
+      order: 0;
+      flex: 0 0 auto;
+      width: clamp(16rem, 30vw, 22rem);
+    }
+  }
+
+  /* The disc is a wrapper, so the logo art is never clipped by the circle. */
+  .hero-logo {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: var(--color-logo-bg);
+    border-radius: 50%;
+  }
+
+  .hero-logo :global(img) {
+    display: block;
+    width: 72%;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: var(--text-hero);
+    margin-bottom: var(--space-2);
+  }
+
+  .tagline {
+    text-wrap: balance;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    max-width: var(--prose-width);
+  }
+
+  .lede {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: var(--prose-width);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: inset 0 4px 0 var(--color-accent);
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .intro,
+  .prose {
+    max-width: var(--prose-width);
+  }
+
+  /* One card per ecosystem; 8 cards fill 1, 2 or 4 columns evenly. */
+  .pm-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 36rem) {
+    .pm-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pm-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .pm-group {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .pm-group h3 {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .pm-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .pm-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .pm-note {
+    padding: 0 var(--space-2);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+  }
+
+  .steps-intro {
+    margin-top: var(--space-6);
+  }
+
+  .steps {
+    padding-left: var(--space-6);
+  }
+
+  .steps li + li {
+    margin-top: var(--space-4);
+  }
+
+  .steps :global(.code-block) {
+    margin-block: var(--space-2);
+  }
+
+  .fit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: var(--prose-width);
+  }
+
+  /* A different treatment from the orange-topped cards: "not for you" reads as a caveat. */
+  .callout {
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .checklist {
+    padding-left: var(--space-6);
+  }
+
+  .checklist li + li {
+    margin-top: var(--space-2);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+// A preformatted code snippet with a copy-to-clipboard button.
+// The button is hidden until the script runs, so it never shows without JS.
+interface Props {
+  code: string;
+  label?: string;
+}
+
+const { code, label = 'code snippet' } = Astro.props;
+
+// The first line is wrapped so it can reserve room for the copy button.
+const newline = code.indexOf('\n');
+const firstLine = newline === -1 ? code : code.slice(0, newline);
+const otherLines = newline === -1 ? '' : code.slice(newline);
+---
+
+<div class="code-block">
+  <button type="button" class="copy" data-code={code} hidden>
+    <span class="copy-label">Copy</span>
+    <span class="visually-hidden"> {label}</span>
+  </button>
+  <pre tabindex="0" role="region" aria-label={label}><code><span class="first-line">{firstLine}</span>{otherLines}</code></pre>
+  <span class="visually-hidden copy-status" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  function setLabel(button: HTMLButtonElement, text: string) {
+    const label = button.querySelector('.copy-label');
+    if (label) label.textContent = text;
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.code-block .copy')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    const status = button.closest('.code-block')?.querySelector('.copy-status');
+    let timer: number | undefined;
+
+    button.addEventListener('click', async () => {
+      let message: string;
+      try {
+        await navigator.clipboard.writeText(button.dataset.code ?? '');
+        message = 'Copied';
+      } catch {
+        message = 'Copy failed';
+      }
+      setLabel(button, message);
+      if (status) status.textContent = message;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setLabel(button, 'Copy');
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  /* The button sits in the top-right corner. The first line reserves room for it with trailing
+     padding, which only keeps it clear of code when every first line is short. */
+  .code-block {
+    position: relative;
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    background: var(--color-code-bg);
+    color: var(--color-code-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    line-height: 1.5;
+  }
+
+  .first-line {
+    padding-right: 6.5rem;
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    z-index: 1;
+    min-height: 1.75rem;
+    padding: 0 var(--space-2);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--color-primary);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  /* Without JS there is no button, so no room needs reserving. */
+  .copy[hidden] ~ pre .first-line {
+    padding-right: 0;
+  }
+</style>
