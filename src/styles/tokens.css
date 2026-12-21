@@ -1,35 +1,36 @@
 /*
  * Design tokens shared by every page (landing page, future blog and wiki).
- * Colors follow the Hermeto docs (MkDocs Material with `primary: green` and
- * `accent: green`, light "default" and dark "slate" schemes, see mkdocs.yml in
- * hermetoproject/hermeto). The greens are Material's own values: primary
- * #4cae4f (light #68bb6c, dark #398e3d), accent #00c753, slate background
- * #2e303e and slate link color #71c174. Where Material's white-on-green text
- * falls below WCAG AA, text on the brand green is dark instead, and light-mode
- * link text uses a darker green. The scheme follows the system setting via
- * prefers-color-scheme.
+ * Colors are taken from the Hermeto logo (src/assets/logo.png): deep navy
+ * outline #17394d, slate-blue robe #527a94, lantern orange #d37a0e and cream
+ * #fdf0c9. Light mode uses navy and slate blue for links and buttons, with
+ * orange as the accent. Dark mode uses a deeper navy background and an orange
+ * primary. Every text/background pair meets WCAG AA (4.5:1). The scheme follows
+ * the system setting via prefers-color-scheme.
  */
 :root {
   color-scheme: light dark;
 
   /* Colors: light scheme */
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f7f4;
+  --color-bg-alt: #f2f6f8;
   --color-surface: #ffffff;
-  --color-border: #d3dcd3;
-  --color-text: #1c1f23;
-  --color-text-muted: #4a5159;
-  --color-link: #2e7d32;
-  --color-link-hover: #1b5e20;
-  --color-primary: #4cae4f;
-  --color-primary-hover: #68bb6c;
-  --color-on-primary: #0f1f10;
-  --color-header-bg: #4cae4f;
-  --color-header-text: #0f1f10;
-  --color-code-bg: #f1f3f1;
-  --color-code-text: #1c1f23;
-  --color-badge-bg: #fff4d6;
-  --color-badge-text: #6b4a00;
+  --color-border: #c9d6de;
+  --color-text: #17232b;
+  --color-text-muted: #475a66;
+  --color-link: #2b6283;
+  --color-link-hover: #17394d;
+  --color-primary: #1f4e68;
+  --color-primary-hover: #17394d;
+  --color-on-primary: #ffffff;
+  --color-accent: #d37a0e;
+  --color-header-bg: #ffffff;
+  --color-header-text: #17394d;
+  --color-header-border: #d37a0e;
+  --color-logo-bg: transparent;
+  --color-code-bg: #eaf0f3;
+  --color-code-text: #17232b;
+  --color-badge-bg: #fdf0c9;
+  --color-badge-text: #6b4300;
   --color-focus: #1565c0;
 
   /* Typography */
@@ -62,24 +63,28 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Colors: dark scheme (MkDocs Material "slate") */
-    --color-bg: #2e303e;
-    --color-bg-alt: #292b37;
-    --color-surface: #363948;
-    --color-border: #4a4d5e;
-    --color-text: #e3e6ea;
-    --color-text-muted: #b3bac4;
-    --color-link: #71c174;
-    --color-link-hover: #00c753;
-    --color-primary: #4cae4f;
-    --color-primary-hover: #00c753;
-    --color-on-primary: #0f1f10;
-    --color-header-bg: #4cae4f;
-    --color-header-text: #0f1f10;
-    --color-code-bg: #25272f;
-    --color-code-text: #e3e6ea;
-    --color-badge-bg: #4a3a12;
-    --color-badge-text: #ffe39a;
+    /* Colors: dark scheme (deep navy from the logo outline) */
+    --color-bg: #0f2331;
+    --color-bg-alt: #0b1c28;
+    --color-surface: #183446;
+    --color-border: #2f4d61;
+    --color-text: #e6edf1;
+    --color-text-muted: #aebfca;
+    --color-link: #7fb4d4;
+    --color-link-hover: #ffb04a;
+    --color-primary: #e08a1e;
+    --color-primary-hover: #f0a040;
+    --color-on-primary: #0b1c28;
+    --color-accent: #e08a1e;
+    --color-header-bg: #0b1c28;
+    --color-header-text: #f8f1dc;
+    --color-header-border: #e08a1e;
+    /* The logo's navy outline needs a light backing on a dark header. */
+    --color-logo-bg: #fdf0c9;
+    --color-code-bg: #0b1c28;
+    --color-code-text: #e6edf1;
+    --color-badge-bg: #4a3410;
+    --color-badge-text: #ffe2a8;
     --color-focus: #90caf9;
   }
 }

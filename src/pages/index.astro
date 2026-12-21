@@ -2,7 +2,9 @@
 // Landing page. All copy is taken from the upstream README:
 // https://github.com/hermetoproject/hermeto/blob/main/README.md
 // Do not add claims that cannot be traced to the README or the docs.
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import logo from '../assets/logo.png';
 import Button from '../components/Button.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import Section from '../components/Section.astro';
@@ -15,19 +17,22 @@ const aliasSnippet =
 
 <BaseLayout>
   <section class="hero" aria-labelledby="hero-heading">
-    <div class="container">
-      <h1 id="hero-heading">Hermeto</h1>
-      <p class="tagline">Pre-fetch dependencies for hermetic, network-isolated container builds</p>
-      <p class="lede">
-        Without network isolation, builds can silently pull tampered packages, produce
-        unreproducible artifacts, or accidentally hide dependencies in your audit trail.
-        Hermeto closes that gap: it pre-fetches your project's dependencies and produces
-        accurate SBOMs from them.
-      </p>
-      <div class="actions">
-        <Button href={DOCS_URL}>Get started</Button>
-        <Button href={GITHUB_URL} variant="secondary">GitHub</Button>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1 id="hero-heading">Hermeto</h1>
+        <p class="tagline">Pre-fetch dependencies for hermetic, network-isolated container builds</p>
+        <p class="lede">
+          Without network isolation, builds can silently pull tampered packages, produce
+          unreproducible artifacts, or accidentally hide dependencies in your audit trail.
+          Hermeto closes that gap: it pre-fetches your project's dependencies and produces
+          accurate SBOMs from them.
+        </p>
+        <div class="actions">
+          <Button href={DOCS_URL}>Get started</Button>
+          <Button href={GITHUB_URL} variant="secondary">GitHub</Button>
+        </div>
       </div>
+      <Image class="hero-logo" src={logo} alt="" width={320} loading="eager" />
     </div>
   </section>
 
@@ -149,6 +154,28 @@ const aliasSnippet =
     background: linear-gradient(var(--color-bg-alt), var(--color-bg));
   }
 
+  .hero-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .hero-text {
+    flex: 1 1 24rem;
+  }
+
+  .hero-logo {
+    flex: 0 1 15rem;
+    width: 15rem;
+    max-width: 50%;
+    height: auto;
+    padding: var(--space-4);
+    background: var(--color-logo-bg);
+    border-radius: 50%;
+  }
+
   .hero h1 {
     font-size: var(--text-hero);
     margin-bottom: var(--space-2);
@@ -186,7 +213,7 @@ const aliasSnippet =
     padding: var(--space-6);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-top: 4px solid var(--color-primary);
+    border-top: 4px solid var(--color-accent);
     border-radius: var(--radius);
   }
 
