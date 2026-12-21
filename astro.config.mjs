@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import starlight from '@astrojs/starlight';
 import { GITHUB_URL, SITE_TITLE } from './src/config.ts';
 
@@ -45,5 +46,12 @@ export default defineConfig({
       // whole site, not only of the wiki.
       disable404Route: true,
     }),
+    // Starlight's code blocks (astro-expressive-code) must come before mdx().
+    mdx(),
   ],
+  markdown: {
+    // Code colors come from the --astro-code-* tokens in src/styles/tokens.css,
+    // so highlighted code follows the light/dark scheme like the rest of the site.
+    shikiConfig: { theme: 'css-variables' },
+  },
 });

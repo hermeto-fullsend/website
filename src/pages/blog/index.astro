@@ -1,0 +1,98 @@
+---
+// Blog post list, newest first. Drafts are left out of production builds.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogFeedLink from '../../components/BlogFeedLink.astro';
+import { BLOG_DESCRIPTION } from '../../config';
+import { formatDate, getPublishedPosts, postUrl } from '../../utils/blog';
+import { withBase } from '../../utils/url';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="Blog" description={BLOG_DESCRIPTION}>
+  <BlogFeedLink slot="head" />
+  <div class="container blog">
+    <h1>Blog</h1>
+    {
+      posts.length > 0 ? (
+        <ul class="posts">
+          {posts.map((post) => (
+            <li class="post">
+              <h2>
+                <a href={postUrl(post)}>{post.data.title}</a>
+              </h2>
+              <p class="meta">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                {post.data.draft && <span class="draft">Draft</span>}
+              </p>
+              <p class="description">{post.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">
+          There are no posts yet. Check back soon, or go back to the{' '}
+          <a href={withBase('/')}>home page</a>.
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .blog {
+    max-width: calc(var(--prose-width) + 2 * var(--gutter));
+    padding-block: var(--space-12);
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    margin-bottom: var(--space-8);
+  }
+
+  .posts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post + .post {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .draft {
+    padding: 0 var(--space-2);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-radius: 999px;
+  }
+
+  .description {
+    margin-bottom: 0;
+  }
+
+  .empty {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+</style>

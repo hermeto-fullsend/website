@@ -14,3 +14,6 @@ export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 export const CODE_OF_CONDUCT_URL = `${GITHUB_URL}/blob/main/CODE_OF_CONDUCT.md`;
 export const CONTRIBUTING_URL = `${GITHUB_URL}/blob/main/CONTRIBUTING.md`;
 export const SECURITY_URL = `${GITHUB_URL}/blob/main/SECURITY.md`;
+
+export const BLOG_TITLE = `${SITE_TITLE} blog`;
+export const BLOG_DESCRIPTION = 'News and articles from the Hermeto project.';

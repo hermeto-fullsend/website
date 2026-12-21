@@ -25,6 +25,38 @@ npm ci
 npm run dev
 ```
 
+## Writing a blog post
+
+Posts live in `src/content/blog/` as Markdown (`.md`) or MDX (`.mdx`) files.
+The file name becomes the URL: `src/content/blog/my-post.mdx` is published at
+`/blog/my-post/`. Start from the draft template in
+`src/content/blog/example-post.mdx`.
+
+Each post starts with frontmatter:
+
+```yaml
+---
+title: My post                # required
+description: A short summary. # required; shown on the post list and in meta tags
+pubDate: 2026-12-21           # required
+updatedDate: 2026-12-22       # optional
+author: Jane Doe              # optional
+draft: true                   # optional, defaults to false
+---
+```
+
+- **Drafts**: posts with `draft: true` show in `npm run dev` only. They are left
+  out of the production build, the post list and the RSS feed (`/blog/rss.xml`).
+  Remove the line or set it to `false` to publish.
+- **Preview**: run `npm run dev` and open `http://localhost:4321/website/blog/`.
+  To check the production result (without drafts), run `npm run build` and
+  `npm run preview`.
+- **Content**: use `##` headings and below (the title is the page's `h1`). MDX
+  posts can import components, for example `CodeBlock` for a code snippet with a
+  copy button. Statements about Hermeto must come from the upstream README or
+  docs, as on the rest of the site.
+- The "Blog" link in the header appears once at least one post is published.
+
 ## Configuration
 
 - **Docs URL, GitHub and other links**: `src/config.ts`. The docs URL is not

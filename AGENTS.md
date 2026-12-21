@@ -22,16 +22,20 @@ astro.config.mjs          Astro config: site, base path, integrations
 public/                   Static files copied as-is (favicon, ...)
 src/
   config.ts               Site-wide constants: DOCS_URL, GitHub, license links
-  content.config.ts       Content collections (the wiki's `docs` collection)
+  content.config.ts       Content collections (blog, and the wiki's `docs`)
+  content/blog/           Blog posts (Markdown/MDX)
   content/docs/wiki/      Wiki pages (Starlight), served under /wiki/
   data/                   Structured content used by pages
   components/             Reusable UI (header, footer, button, section, code block)
   components/wiki/        Starlight component overrides for the wiki
   layouts/BaseLayout.astro  Shared page shell: <head>, header, footer
   pages/index.astro       The landing page
+  pages/blog/             Blog post list, post pages and RSS feed (rss.xml.ts)
   styles/tokens.css       Design tokens (colors, type, spacing), light + dark
   styles/global.css       Base element styles, imports tokens.css
+  styles/prose.css        Styles for rendered Markdown/MDX (class="prose")
   styles/wiki.css         Starlight theme: maps Starlight's properties to tokens
+  utils/blog.ts           Published-post query, post URLs, date formatting
   utils/url.ts            withBase() helper for internal links
 ```
 
@@ -59,16 +63,29 @@ src/
   controls, layouts that work down to 360px wide.
 - **Verification.** `npm ci && npm run build` must succeed before you commit.
 
-## Planned additions
+## Blog
 
-These are not implemented yet. They should slot into the current layout
-without restructuring.
-
-- **Blog**: an Astro content collection of Markdown/MDX posts in
-  `src/content/blog/`, defined in `src/content.config.ts`. Posts are rendered
-  by pages under `src/pages/blog/` using `BaseLayout`, so they share the
-  header, footer and tokens. MDX already works: Starlight (see "Wiki")
-  registers `@astrojs/mdx` when the config does not list it.
+- Posts are an Astro content collection of Markdown/MDX files in
+  `src/content/blog/`, with the frontmatter schema in `src/content.config.ts`
+  (`title`, `description`, `pubDate`, optional `updatedDate`, `author`, `draft`).
+  MDX comes from the `@astrojs/mdx` integration. How to write a post is in
+  `README.md`.
+- `src/pages/blog/index.astro` lists posts newest first (with an empty state),
+  `src/pages/blog/[...slug].astro` renders one post, and
+  `src/pages/blog/rss.xml.ts` builds the feed with `@astrojs/rss`. All pages
+  use `BaseLayout`; post pages pass `ogType="article"`, and both blog pages add
+  the feed link through its `head` slot.
+- **Drafts**: always get posts through `getPublishedPosts()` in
+  `src/utils/blog.ts`, never `getCollection('blog')` directly. It keeps drafts
+  in `npm run dev` and drops them from production, so the list, post pages,
+  feed and header agree. The header shows "Blog" only when a published post
+  exists.
+- Post content is wrapped in `class="prose"` and styled by
+  `src/styles/prose.css`, which the wiki can reuse. Code highlighting uses
+  Shiki's `css-variables` theme; its `--astro-code-*` colors are tokens in
+  `src/styles/tokens.css` (AA contrast on `--color-code-bg` in both schemes).
+- The example post (`src/content/blog/example-post.mdx`) is a draft template.
+  Do not publish posts without real, traceable content.
 
 ## Wiki
 

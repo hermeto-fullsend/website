@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { DOCS_URL, GITHUB_URL, SITE_TITLE } from '../config';
+import { getPublishedPosts } from '../utils/blog';
 import { withBase } from '../utils/url';
+
+// Only link to the blog when it has something to show.
+const hasPosts = (await getPublishedPosts()).length > 0;
 ---
 
 <header class="site-header">
@@ -13,6 +17,13 @@ import { withBase } from '../utils/url';
     </a>
     <nav aria-label="Main">
       <ul>
+        {
+          hasPosts && (
+            <li>
+              <a href={withBase('/blog/')}>Blog</a>
+            </li>
+          )
+        }
         <li><a href={withBase('/wiki/')}>Wiki</a></li>
         <li><a href={DOCS_URL}>Docs</a></li>
         <li><a href={GITHUB_URL}>GitHub</a></li>
