@@ -7,16 +7,19 @@ interface Props {
 }
 
 const { code, label = 'code snippet' } = Astro.props;
+
+// The first line is wrapped so it can reserve room for the copy button.
+const newline = code.indexOf('\n');
+const firstLine = newline === -1 ? code : code.slice(0, newline);
+const otherLines = newline === -1 ? '' : code.slice(newline);
 ---
 
 <div class="code-block">
-  <div class="toolbar">
-    <button type="button" class="copy" data-code={code} hidden>
-      <span class="copy-label">Copy</span>
-      <span class="visually-hidden"> {label}</span>
-    </button>
-  </div>
-  <pre tabindex="0" role="region" aria-label={label}><code>{code}</code></pre>
+  <button type="button" class="copy" data-code={code} hidden>
+    <span class="copy-label">Copy</span>
+    <span class="visually-hidden"> {label}</span>
+  </button>
+  <pre tabindex="0" role="region" aria-label={label}><code><span class="first-line">{firstLine}</span>{otherLines}</code></pre>
   <span class="visually-hidden copy-status" role="status" aria-live="polite"></span>
 </div>
 
@@ -52,24 +55,14 @@ const { code, label = 'code snippet' } = Astro.props;
 </script>
 
 <style>
-  /* The toolbar sits above the code, so the button never covers the command. */
-  .toolbar {
-    display: flex;
-    justify-content: flex-end;
-    padding: var(--space-1) var(--space-2);
-    background: var(--color-code-bg);
-    border: 1px solid var(--color-border);
-    border-bottom: 0;
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-
-  .toolbar:has(.copy[hidden]) {
-    display: none;
+  /* The button sits in the top-right corner; the first line reserves room so it never covers code. */
+  .code-block {
+    position: relative;
   }
 
   pre {
     margin: 0;
-    padding: var(--space-4);
+    padding: var(--space-3) var(--space-4);
     overflow-x: auto;
     background: var(--color-code-bg);
     color: var(--color-code-text);
@@ -78,20 +71,24 @@ const { code, label = 'code snippet' } = Astro.props;
     line-height: 1.5;
   }
 
-  .toolbar:not(:has(.copy[hidden])) + pre {
-    border-top: 0;
-    border-radius: 0 0 var(--radius) var(--radius);
+  .first-line {
+    padding-right: 6.5rem;
   }
 
   .copy {
-    min-height: 2.25rem;
-    padding: var(--space-1) var(--space-3);
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    z-index: 1;
+    min-height: 1.75rem;
+    padding: 0 var(--space-2);
     background: var(--color-surface);
     color: var(--color-text);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     font: inherit;
     font-size: var(--text-sm);
+    line-height: 1;
     cursor: pointer;
   }
 
@@ -101,5 +98,10 @@ const { code, label = 'code snippet' } = Astro.props;
 
   .copy[hidden] {
     display: none;
+  }
+
+  /* Without JS there is no button, so no room needs reserving. */
+  .copy[hidden] ~ pre .first-line {
+    padding-right: 0;
   }
 </style>

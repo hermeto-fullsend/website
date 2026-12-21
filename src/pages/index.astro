@@ -11,17 +11,20 @@ import Section from '../components/Section.astro';
 import { DOCS_URL, GITHUB_URL } from '../config';
 import { packageManagers, type PackageManager } from '../data/package-managers';
 
-const aliasSnippet =
-  `alias hermeto='podman run --rm -ti -v "$PWD:$PWD:z" -w "$PWD" ghcr.io/hermetoproject/hermeto:latest'`;
+const aliasSnippet = String.raw`alias hermeto='podman run --rm -ti \
+  -v "$PWD:$PWD:z" -w "$PWD" \
+  ghcr.io/hermetoproject/hermeto:latest'`;
 
 // Commands for the four workflow steps, as given in the upstream README.
 const fetchDepsSnippet = String.raw`hermeto fetch-deps \
   --source ./my-repo \
   --output ./hermeto-output \
   '{"path": ".", "type": "gomod"}'`;
-const generateEnvSnippet =
-  'hermeto generate-env ./hermeto-output -o ./hermeto.env --for-output-dir /tmp/hermeto-output';
-const injectFilesSnippet = 'hermeto inject-files ./hermeto-output --for-output-dir /tmp/hermeto-output';
+const generateEnvSnippet = String.raw`hermeto generate-env ./hermeto-output \
+  -o ./hermeto.env \
+  --for-output-dir /tmp/hermeto-output`;
+const injectFilesSnippet = String.raw`hermeto inject-files ./hermeto-output \
+  --for-output-dir /tmp/hermeto-output`;
 const buildSnippet = String.raw`podman build . \
   --volume "$(realpath ./hermeto-output)":/tmp/hermeto-output:Z \
   --volume "$(realpath ./hermeto.env)":/tmp/hermeto.env:Z \
@@ -43,7 +46,7 @@ for (const pm of packageManagers) {
       <div class="hero-text">
         <h1 id="hero-heading">Hermeto</h1>
         <p class="tagline">
-          Pre-fetch dependencies for
+          Pre-fetch dependencies for{' '}
           <a href="https://slsa.dev/spec/v0.1/requirements#hermetic">hermetic</a>, network-isolated
           container builds
         </p>
@@ -125,18 +128,18 @@ for (const pm of packageManagers) {
       <p class="steps-intro">The typical workflow has four steps:</p>
       <ol class="steps">
         <li>
-          <strong>Pre-fetch dependencies</strong> with <code>hermeto fetch-deps</code>. The
-          output directory contains the downloaded dependencies and a generated SBOM.
+          <strong>Pre-fetch dependencies.</strong> The output directory contains the downloaded
+          dependencies and a generated SBOM.
           <CodeBlock code={fetchDepsSnippet} label="Pre-fetch dependencies command" />
         </li>
         <li>
-          <strong>Generate environment variables</strong> with <code>hermeto generate-env</code>,
-          so your package manager finds the cached dependencies.
+          <strong>Generate environment variables.</strong> This lets your package manager find the
+          cached dependencies.
           <CodeBlock code={generateEnvSnippet} label="Generate environment variables command" />
         </li>
         <li>
-          <strong>Inject project files</strong> with <code>hermeto inject-files</code>, which
-          applies the configuration files or lockfile adjustments some package managers need.
+          <strong>Inject project files.</strong> This applies the configuration files or lockfile
+          adjustments some package managers need.
           <CodeBlock code={injectFilesSnippet} label="Inject project files command" />
         </li>
         <li>
