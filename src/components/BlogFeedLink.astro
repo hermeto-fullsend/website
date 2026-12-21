@@ -1,0 +1,7 @@
+---
+// RSS discovery link for the blog pages. Render it in BaseLayout's "head" slot.
+import { BLOG_TITLE } from '../config';
+import { withBase } from '../utils/url';
+---
+
+<link rel="alternate" type="application/rss+xml" title={BLOG_TITLE} href={withBase('/blog/rss.xml')} />

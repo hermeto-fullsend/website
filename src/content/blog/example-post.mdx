@@ -1,0 +1,56 @@
+---
+# Template for new posts: copy this file, rename it and replace the content.
+# The file name is the URL: example-post.mdx -> /blog/example-post/
+title: Example post
+description: A template that shows the frontmatter, headings and code blocks of a blog post.
+pubDate: 2026-12-21
+# updatedDate: 2026-12-22
+author: Hermeto maintainers
+# Drafts show in `npm run dev` only. Remove this line (or set it to false) to publish.
+draft: true
+---
+
+import CodeBlock from '../../components/CodeBlock.astro';
+
+This is an example post. It is a draft, so it is only visible in `npm run dev`
+and never in the production build. Copy it to start a new post.
+
+## Frontmatter
+
+Every post starts with a frontmatter block. `title`, `description` and
+`pubDate` are required; `updatedDate`, `author` and `draft` are optional.
+
+```yaml
+---
+title: My post
+description: One or two sentences for the post list and search results.
+pubDate: 2026-12-21
+author: Jane Doe
+draft: true
+---
+```
+
+## Writing
+
+Posts are [Markdown](https://www.markdownguide.org/basic-syntax/) with
+[MDX](https://mdxjs.com/) on top, so you can use **bold**, _italics_, lists,
+links, `inline code` and block quotes:
+
+- Use `##` headings and below; the post title is the page's only `#` heading.
+- Keep every statement traceable to the upstream README or docs.
+
+> A block quote looks like this.
+
+## Code blocks
+
+A fenced code block gets syntax highlighting:
+
+```sh
+npm ci
+npm run dev
+```
+
+To add a copy button, import the site's `CodeBlock` component at the top of
+the post (after the frontmatter) and pass the code as a string:
+
+<CodeBlock code={`npm run build && npm run preview`} label="Build and preview command" />

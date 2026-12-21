@@ -1,0 +1,87 @@
+---
+// One page per blog post. Drafts get a page only in `npm run dev`.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogFeedLink from '../../components/BlogFeedLink.astro';
+import { formatDate, getPublishedPosts, type BlogPost } from '../../utils/blog';
+import { withBase } from '../../utils/url';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <BlogFeedLink slot="head" />
+  <article class="container post">
+    <header class="post-header">
+      <p class="back"><a href={withBase('/blog/')}>All posts</a></p>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <span>
+              Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </span>
+          )
+        }
+        {author && <span>By {author}</span>}
+        {draft && <span class="draft">Draft</span>}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    max-width: calc(var(--prose-width) + 2 * var(--gutter));
+    padding-block: var(--space-12);
+  }
+
+  .post-header {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .back {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .draft {
+    padding: 0 var(--space-2);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-radius: 999px;
+  }
+</style>
