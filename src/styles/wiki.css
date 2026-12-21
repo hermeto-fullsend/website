@@ -1,0 +1,78 @@
+/*
+ * Theme for the wiki (Starlight `customCss`). Maps Starlight's custom
+ * properties to the design tokens in tokens.css, so the wiki uses the same
+ * colors and fonts as the rest of the site. The tokens switch between light
+ * and dark with prefers-color-scheme, and so does Starlight's data-theme (see
+ * src/components/wiki/ThemeProvider.astro), so one mapping covers both
+ * schemes. These rules are not in a cascade layer, so they take precedence
+ * over Starlight's layered defaults.
+ * https://starlight.astro.build/guides/css-and-tailwind/#theming
+ */
+@import './tokens.css';
+
+:root {
+  /* Fonts */
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+
+  /* Gray scale: "white" is the strongest text, "black" the page background. */
+  --sl-color-white: var(--color-text);
+  --sl-color-gray-1: var(--color-text);
+  --sl-color-gray-2: var(--color-text);
+  --sl-color-gray-3: var(--color-text-muted);
+  --sl-color-gray-4: var(--color-text-muted);
+  --sl-color-gray-5: var(--color-border);
+  --sl-color-gray-6: var(--color-bg-alt);
+  --sl-color-gray-7: var(--color-bg-alt);
+  --sl-color-black: var(--color-bg);
+
+  /* Accent: navy in light mode, orange in dark mode, like buttons on the site. */
+  --sl-color-accent-low: color-mix(in srgb, var(--color-primary) 18%, var(--color-bg));
+  --sl-color-accent: var(--color-primary);
+  --sl-color-accent-high: var(--color-primary-hover);
+
+  /* Text, backgrounds and borders */
+  --sl-color-text: var(--color-text);
+  --sl-color-text-accent: var(--color-primary);
+  --sl-color-text-invert: var(--color-on-primary);
+  --sl-color-bg: var(--color-bg);
+  --sl-color-bg-nav: var(--color-header-bg);
+  --sl-color-bg-sidebar: var(--color-bg-alt);
+  --sl-color-bg-inline-code: var(--color-code-bg);
+  --sl-color-bg-accent: var(--color-primary);
+  --sl-color-hairline-light: var(--color-border);
+  --sl-color-hairline: var(--color-border);
+  --sl-color-hairline-shade: var(--color-border);
+}
+
+/* Header: same bottom border as the main site header. */
+.page > .header {
+  border-bottom: 4px solid var(--color-header-border);
+}
+
+/*
+ * Header links and icons (GitHub, search on narrow screens) use the header
+ * text color, also in the menu footer on narrow screens.
+ */
+.header a,
+.header button,
+.mobile-preferences a {
+  color: var(--color-header-text);
+}
+
+/* Links in page content use the site's link colors. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--color-link);
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  color: var(--color-link-hover);
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+  color: var(--color-code-text);
+}
+
+:focus-visible {
+  outline-color: var(--color-focus);
+}

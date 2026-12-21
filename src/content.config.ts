@@ -1,7 +1,10 @@
-// Content collections. See README.md ("Writing a blog post") for how to add a post.
+// Content collections. See README.md ("Writing a blog post", "Adding a wiki page")
+// for how to add a post or a page.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { docsLoader } from '@astrojs/starlight/loaders';
+import { docsSchema } from '@astrojs/starlight/schema';
 
 const blog = defineCollection({
   // The file name (without extension) becomes the post URL: blog/<name>/.
@@ -18,4 +21,9 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+export const collections = {
+  blog,
+  // Wiki pages (Starlight). Only src/content/docs/wiki/ is used, so every
+  // page is served under /wiki/.
+  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+};

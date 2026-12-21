@@ -1,0 +1,17 @@
+{/*
+  Starlight theme provider override. The main site follows the system color
+  scheme and has no toggle, so the wiki does the same: data-theme (used by
+  Starlight's styles and code blocks) always matches prefers-color-scheme,
+  like the token values in src/styles/tokens.css. A theme stored by Starlight's
+  picker is ignored. Inlined to avoid a flash of the wrong theme.
+*/}
+<script is:inline>
+  (() => {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light';
+    };
+    apply();
+    dark.addEventListener('change', apply);
+  })();
+</script>
