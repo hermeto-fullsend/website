@@ -26,7 +26,7 @@
   --color-header-bg: #ffffff;
   --color-header-text: #17394d;
   --color-header-border: #d37a0e;
-  --color-logo-bg: transparent;
+  --color-logo-bg: #fdf0c9;
   --color-code-bg: #eaf0f3;
   --color-code-text: #17232b;
   --color-badge-bg: #fdf0c9;
@@ -79,9 +79,10 @@
     --color-header-bg: #0b1c28;
     --color-header-text: #f8f1dc;
     --color-header-border: #e08a1e;
-    /* The logo's navy outline needs a light backing on a dark header. */
+    /* The logo's navy outline needs a light backing on dark; light mode uses the same disc. */
     --color-logo-bg: #fdf0c9;
-    --color-code-bg: #0b1c28;
+    /* Lighter than both the page (#0f2331) and card surface (#183446) so code pills show. */
+    --color-code-bg: #27495f;
     --color-code-text: #e6edf1;
     --color-badge-bg: #4a3410;
     --color-badge-text: #ffe2a8;

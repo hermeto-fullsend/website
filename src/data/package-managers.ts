@@ -18,6 +18,6 @@ export const packageManagers: PackageManager[] = [
   { name: 'uv', ecosystem: 'Python' },
   { name: 'bundler', ecosystem: 'Ruby' },
   { name: 'cargo', ecosystem: 'Rust' },
-  { name: 'rpm', ecosystem: 'Other' },
-  { name: 'generic', ecosystem: 'Other' },
+  { name: 'rpm', ecosystem: 'Linux packages' },
+  { name: 'generic', ecosystem: 'Arbitrary URLs' },
 ];
