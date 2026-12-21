@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 
 // The site is served from the GitHub Pages project URL
 // (https://<owner>.github.io/<repo>/). SITE_URL and BASE_PATH override the
@@ -13,4 +14,10 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'ignore',
+  integrations: [mdx()],
+  markdown: {
+    // Code colors come from the --astro-code-* tokens in src/styles/tokens.css,
+    // so highlighted code follows the light/dark scheme like the rest of the site.
+    shikiConfig: { theme: 'css-variables' },
+  },
 });

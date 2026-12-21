@@ -1,0 +1,102 @@
+/*
+ * Styles for rendered Markdown/MDX content (blog posts, later the wiki).
+ * Wrap the content in an element with class="prose" and import this file in
+ * the page. Values come from tokens.css.
+ */
+.prose {
+  max-width: var(--prose-width);
+  /* Long words and URLs wrap instead of widening the page on small screens. */
+  overflow-wrap: break-word;
+}
+
+.prose > * {
+  margin-block: 0 var(--space-4);
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* Headings: the page title is the h1, so content starts at h2. */
+.prose :is(h2, h3, h4) {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+}
+
+.prose h4 {
+  font-size: var(--text-base);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/* Lists */
+.prose :is(ul, ol) {
+  padding-left: var(--space-6);
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: var(--space-2);
+}
+
+.prose li > p {
+  margin-bottom: var(--space-2);
+}
+
+/* Inline code: unlike on the landing page, post snippets can be long, so let them wrap. */
+.prose :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Fenced code blocks (Shiki adds the colors through the --astro-code-* tokens). */
+.prose > pre {
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+
+/*
+ * <CodeBlock> in MDX: post code can have long first lines, so the copy button
+ * gets its own strip above the code instead of sharing the first line.
+ */
+.prose .code-block .first-line {
+  padding-right: 0;
+}
+
+.prose .code-block .copy:not([hidden]) ~ pre {
+  padding-top: calc(1.75rem + 2 * var(--space-2));
+}
+
+/* Images */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* Blockquotes */
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-bg-alt);
+  color: var(--color-text-muted);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  margin-block: var(--space-8);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
