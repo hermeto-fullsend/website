@@ -10,10 +10,10 @@ export interface PackageManager {
 
 export const packageManagers: PackageManager[] = [
   { name: 'gomod', ecosystem: 'Go' },
-  { name: 'maven', ecosystem: 'Java', note: 'experimental' },
+  { name: 'maven', ecosystem: 'Java', note: 'Experimental' },
   { name: 'npm', ecosystem: 'JavaScript' },
   { name: 'pnpm', ecosystem: 'JavaScript' },
-  { name: 'yarn', ecosystem: 'JavaScript', note: 'classic and berry' },
+  { name: 'yarn', ecosystem: 'JavaScript', note: 'Classic and Berry' },
   { name: 'pip', ecosystem: 'Python' },
   { name: 'uv', ecosystem: 'Python' },
   { name: 'bundler', ecosystem: 'Ruby' },
