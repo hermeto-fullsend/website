@@ -20,10 +20,12 @@ const fetchDepsSnippet = String.raw`hermeto fetch-deps \
   --source ./my-repo \
   --output ./hermeto-output \
   '{"path": ".", "type": "gomod"}'`;
-const generateEnvSnippet = String.raw`hermeto generate-env ./hermeto-output \
+const generateEnvSnippet = String.raw`hermeto generate-env \
+  ./hermeto-output \
   -o ./hermeto.env \
   --for-output-dir /tmp/hermeto-output`;
-const injectFilesSnippet = String.raw`hermeto inject-files ./hermeto-output \
+const injectFilesSnippet = String.raw`hermeto inject-files \
+  ./hermeto-output \
   --for-output-dir /tmp/hermeto-output`;
 const buildSnippet = String.raw`podman build . \
   --volume "$(realpath ./hermeto-output)":/tmp/hermeto-output:Z \
