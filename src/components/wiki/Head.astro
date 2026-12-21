@@ -1,0 +1,15 @@
+---
+// Starlight <head> override. Renders Starlight's head tags, but swaps its
+// default favicon (/favicon.svg, which this site does not have) for the main
+// site's favicon, generated from the logo like in BaseLayout.astro.
+import { getImage } from 'astro:assets';
+import logo from '../../assets/logo.png';
+
+const favicon = await getImage({ src: logo, width: 64, height: 64, format: 'png' });
+const head = Astro.locals.starlightRoute.head.filter(
+  ({ tag, attrs }) => !(tag === 'link' && attrs?.rel === 'shortcut icon'),
+);
+---
+
+{head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+<link rel="icon" type="image/png" href={favicon.src} />

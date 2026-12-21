@@ -1,0 +1,62 @@
+---
+// Starlight site title override. Uses the main site's logo and links back to
+// the site root (respecting the base path), followed by a link to the wiki home.
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo.png';
+import { SITE_TITLE } from '../../config';
+import { withBase } from '../../utils/url';
+---
+
+<a class="brand" href={withBase('/')}>
+  <span class="logo"><Image src={logo} alt="" width={64} height={64} /></span>
+  <span translate="no">{SITE_TITLE}</span>
+</a>
+<a class="section" href={withBase('/wiki/')}>Wiki</a>
+
+<style>
+  a {
+    color: var(--color-header-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--color-header-text);
+    text-decoration: underline;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  /* Same disc as the main site header, so the logo art is never clipped. */
+  .logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-logo-bg);
+    border-radius: 50%;
+  }
+
+  .logo :global(img) {
+    display: block;
+    width: 72%;
+    height: auto;
+  }
+
+  .section {
+    display: flex;
+    align-items: center;
+    margin-inline-start: var(--space-3);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 1px solid var(--color-border);
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+</style>

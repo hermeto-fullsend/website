@@ -33,3 +33,38 @@ npm run dev
   GitHub Pages project URL (`https://hermeto-fullsend.github.io/website/`).
   Override them at build time with the `SITE_URL` and `BASE_PATH` environment
   variables, for example `BASE_PATH=/ npm run build` for a custom domain.
+
+## Adding a wiki page
+
+The wiki at `/wiki/` is built with [Starlight](https://starlight.astro.build/).
+It complements the Hermeto documentation (`DOCS_URL` in `src/config.ts`) and
+does not replace it: usage, installation and configuration belong in the docs.
+
+1. Create a Markdown (`.md`) or MDX (`.mdx`) file in `src/content/docs/wiki/`.
+   The file path becomes the URL: `src/content/docs/wiki/build-tips.md` is
+   served at `/wiki/build-tips/`. Subdirectories become sidebar groups.
+2. Start the file with frontmatter. `title` is required and is used as the page
+   heading and the sidebar label; `description` is optional:
+
+   ```md
+   ---
+   title: Build tips
+   description: One sentence about the page.
+   ---
+
+   Page content in Markdown.
+   ```
+
+3. Run `npm run dev` and open `http://localhost:4321/website/wiki/`. The
+   sidebar is generated from the directory, so the new page appears without
+   any config change. Search results come from `npm run build` and show up
+   in `npm run preview`.
+
+Links must keep working under the base path (`/website/`). In Markdown, link
+to other wiki pages with relative URLs, which resolve from the page's own URL:
+`build-tips/` from the wiki home (`/wiki/`), `../build-tips/` from any other
+page such as `/wiki/other-page/`. In MDX,
+you can also import `withBase()` from `src/utils/url.ts` and the external links
+from `src/config.ts`, as `src/content/docs/wiki/index.mdx` does. See the
+[Starlight docs](https://starlight.astro.build/guides/authoring-content/) for
+asides, code blocks and other Markdown features.
