@@ -11,8 +11,8 @@ import Section from '../components/Section.astro';
 import { DOCS_URL, GITHUB_URL } from '../config';
 import { packageManagers, type PackageManager } from '../data/package-managers';
 
-const aliasSnippet = String.raw`alias hermeto='podman run --rm -ti \
-  -v "$PWD:$PWD:z" -w "$PWD" \
+const aliasSnippet = String.raw`alias hermeto='podman run \
+  --rm -ti -v "$PWD:$PWD:z" -w "$PWD" \
   ghcr.io/hermetoproject/hermeto:latest'`;
 
 // Commands for the four workflow steps, as given in the upstream README.

@@ -55,7 +55,8 @@ const otherLines = newline === -1 ? '' : code.slice(newline);
 </script>
 
 <style>
-  /* The button sits in the top-right corner; the first line reserves room so it never covers code. */
+  /* The button sits in the top-right corner. The first line reserves room for it with trailing
+     padding, which only keeps it clear of code when every first line is short. */
   .code-block {
     position: relative;
   }
