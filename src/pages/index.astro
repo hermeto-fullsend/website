@@ -14,6 +14,20 @@ import { packageManagers, type PackageManager } from '../data/package-managers';
 const aliasSnippet =
   `alias hermeto='podman run --rm -ti -v "$PWD:$PWD:z" -w "$PWD" ghcr.io/hermetoproject/hermeto:latest'`;
 
+// Commands for the four workflow steps, as given in the upstream README.
+const fetchDepsSnippet = String.raw`hermeto fetch-deps \
+  --source ./my-repo \
+  --output ./hermeto-output \
+  '{"path": ".", "type": "gomod"}'`;
+const generateEnvSnippet =
+  'hermeto generate-env ./hermeto-output -o ./hermeto.env --for-output-dir /tmp/hermeto-output';
+const injectFilesSnippet = 'hermeto inject-files ./hermeto-output --for-output-dir /tmp/hermeto-output';
+const buildSnippet = String.raw`podman build . \
+  --volume "$(realpath ./hermeto-output)":/tmp/hermeto-output:Z \
+  --volume "$(realpath ./hermeto.env)":/tmp/hermeto.env:Z \
+  --network none \
+  --tag my-app`;
+
 // Group package managers by ecosystem, keeping the order of the data file.
 const ecosystems: { ecosystem: string; managers: PackageManager[] }[] = [];
 for (const pm of packageManagers) {
@@ -28,7 +42,11 @@ for (const pm of packageManagers) {
     <div class="container hero-inner">
       <div class="hero-text">
         <h1 id="hero-heading">Hermeto</h1>
-        <p class="tagline">Pre-fetch dependencies for hermetic, network-isolated container builds</p>
+        <p class="tagline">
+          Pre-fetch dependencies for
+          <a href="https://slsa.dev/spec/v0.1/requirements#hermetic">hermetic</a>, network-isolated
+          container builds
+        </p>
         <p class="lede">
           Without network isolation, builds can silently pull tampered packages, produce
           unreproducible artifacts, or accidentally hide dependencies in your audit trail.
@@ -64,11 +82,9 @@ for (const pm of packageManagers) {
         </p>
       </li>
       <li class="card">
-        <h3>Reproducible, pinned builds</h3>
+        <h3>Configurable</h3>
         <p>
-          Hermeto fetches only dependencies declared in your lockfiles, with every dependency,
-          including transitive ones, pinned to an exact version. It does not resolve
-          dependencies on its own.
+          Tunable via YAML config files or <code>HERMETO_</code> environment variables.
         </p>
       </li>
     </ul>
@@ -103,7 +119,7 @@ for (const pm of packageManagers) {
     <div class="prose">
       <p>
         Hermeto is distributed as a container image <code>ghcr.io/hermetoproject/hermeto</code>.
-        Pull the image and optionally set up an alias:
+        Optionally set up an alias:
       </p>
       <CodeBlock code={aliasSnippet} label="Hermeto alias command" />
       <p class="steps-intro">The typical workflow has four steps:</p>
@@ -111,19 +127,27 @@ for (const pm of packageManagers) {
         <li>
           <strong>Pre-fetch dependencies</strong> with <code>hermeto fetch-deps</code>. The
           output directory contains the downloaded dependencies and a generated SBOM.
+          <CodeBlock code={fetchDepsSnippet} label="Pre-fetch dependencies command" />
         </li>
         <li>
           <strong>Generate environment variables</strong> with <code>hermeto generate-env</code>,
           so your package manager finds the cached dependencies.
+          <CodeBlock code={generateEnvSnippet} label="Generate environment variables command" />
         </li>
         <li>
           <strong>Inject project files</strong> with <code>hermeto inject-files</code>, which
           applies the configuration files or lockfile adjustments some package managers need.
+          <CodeBlock code={injectFilesSnippet} label="Inject project files command" />
         </li>
         <li>
           <strong>Build with network isolation</strong>, for example with{' '}
           <code>podman build --network none</code>, mounting the output directory and the env
           file.
+          <CodeBlock code={buildSnippet} label="Network-isolated build command" />
+          <p>
+            Inside the Dockerfile, run <code>. /tmp/hermeto.env</code> before your package manager
+            commands.
+          </p>
         </li>
       </ol>
       <p><a href={DOCS_URL}>Read the documentation</a> for the full commands and options.</p>
@@ -207,14 +231,13 @@ for (const pm of packageManagers) {
     aspect-ratio: 1;
     display: grid;
     place-items: center;
-    padding: 14%;
     background: var(--color-logo-bg);
     border-radius: 50%;
   }
 
   .hero-logo :global(img) {
     display: block;
-    width: 100%;
+    width: 72%;
     height: auto;
   }
 
@@ -344,7 +367,11 @@ for (const pm of packageManagers) {
   }
 
   .steps li + li {
-    margin-top: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .steps :global(.code-block) {
+    margin-block: var(--space-2);
   }
 
   .fit {
