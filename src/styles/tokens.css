@@ -1,8 +1,13 @@
 /*
  * Design tokens shared by every page (landing page, future blog and wiki).
- * Colors follow the Hermeto docs (MkDocs Material, green primary) and are
- * picked for WCAG AA contrast in both schemes. The scheme follows the system
- * setting via prefers-color-scheme.
+ * Colors follow the Hermeto docs (MkDocs Material with `primary: green` and
+ * `accent: green`, light "default" and dark "slate" schemes, see mkdocs.yml in
+ * hermetoproject/hermeto). The greens are Material's own values: primary
+ * #4cae4f (light #68bb6c, dark #398e3d), accent #00c753, slate background
+ * #2e303e and slate link color #71c174. Where Material's white-on-green text
+ * falls below WCAG AA, text on the brand green is dark instead, and light-mode
+ * link text uses a darker green. The scheme follows the system setting via
+ * prefers-color-scheme.
  */
 :root {
   color-scheme: light dark;
@@ -16,11 +21,11 @@
   --color-text-muted: #4a5159;
   --color-link: #2e7d32;
   --color-link-hover: #1b5e20;
-  --color-primary: #2e7d32;
-  --color-primary-hover: #1b5e20;
-  --color-on-primary: #ffffff;
-  --color-header-bg: #2e7d32;
-  --color-header-text: #ffffff;
+  --color-primary: #4cae4f;
+  --color-primary-hover: #68bb6c;
+  --color-on-primary: #0f1f10;
+  --color-header-bg: #4cae4f;
+  --color-header-text: #0f1f10;
   --color-code-bg: #f1f3f1;
   --color-code-text: #1c1f23;
   --color-badge-bg: #fff4d6;
@@ -57,21 +62,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Colors: dark scheme (similar to MkDocs Material "slate") */
-    --color-bg: #1e2129;
-    --color-bg-alt: #23272f;
-    --color-surface: #2a2e37;
-    --color-border: #3d434f;
+    /* Colors: dark scheme (MkDocs Material "slate") */
+    --color-bg: #2e303e;
+    --color-bg-alt: #292b37;
+    --color-surface: #363948;
+    --color-border: #4a4d5e;
     --color-text: #e3e6ea;
     --color-text-muted: #b3bac4;
-    --color-link: #81c784;
-    --color-link-hover: #a5d6a7;
-    --color-primary: #66bb6a;
-    --color-primary-hover: #81c784;
+    --color-link: #71c174;
+    --color-link-hover: #00c753;
+    --color-primary: #4cae4f;
+    --color-primary-hover: #00c753;
     --color-on-primary: #0f1f10;
-    --color-header-bg: #1b5e20;
-    --color-header-text: #ffffff;
-    --color-code-bg: #15171c;
+    --color-header-bg: #4cae4f;
+    --color-header-text: #0f1f10;
+    --color-code-bg: #25272f;
     --color-code-text: #e3e6ea;
     --color-badge-bg: #4a3a12;
     --color-badge-text: #ffe39a;
