@@ -1,0 +1,272 @@
+---
+// Landing page. All copy is taken from the upstream README:
+// https://github.com/hermetoproject/hermeto/blob/main/README.md
+// Do not add claims that cannot be traced to the README or the docs.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import Section from '../components/Section.astro';
+import { DOCS_URL, GITHUB_URL } from '../config';
+import { packageManagers } from '../data/package-managers';
+
+const aliasSnippet =
+  `alias hermeto='podman run --rm -ti -v "$PWD:$PWD:z" -w "$PWD" ghcr.io/hermetoproject/hermeto:latest'`;
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <h1 id="hero-heading">Hermeto</h1>
+      <p class="tagline">Pre-fetch dependencies for hermetic, network-isolated container builds</p>
+      <p class="lede">
+        Without network isolation, builds can silently pull tampered packages, produce
+        unreproducible artifacts, or accidentally hide dependencies in your audit trail.
+        Hermeto closes that gap: it pre-fetches your project's dependencies and produces
+        accurate SBOMs from them.
+      </p>
+      <div class="actions">
+        <Button href={DOCS_URL}>Get started</Button>
+        <Button href={GITHUB_URL} variant="secondary">GitHub</Button>
+      </div>
+    </div>
+  </section>
+
+  <Section id="why" title="Why Hermeto">
+    <ul class="cards features">
+      <li class="card">
+        <h3>Accurate SBOMs</h3>
+        <p>
+          Generates <a href="https://cyclonedx.org/docs/1.6/json">CycloneDX v1.6</a> or
+          <a href="https://spdx.github.io/spdx-spec/v2.3/">SPDX v2.3</a> manifests covering
+          every prefetched dependency.
+        </p>
+      </li>
+      <li class="card">
+        <h3>No arbitrary code execution</h3>
+        <p>
+          Dependencies are fetched without running untrusted code, keeping the build supply
+          chain safe.
+        </p>
+      </li>
+      <li class="card">
+        <h3>Reproducible, pinned builds</h3>
+        <p>
+          Hermeto fetches only dependencies declared in your lockfiles, with every dependency,
+          including transitive ones, pinned to an exact version. It does not resolve
+          dependencies on its own.
+        </p>
+      </li>
+    </ul>
+  </Section>
+
+  <Section id="package-managers" title="Supported package managers" alt>
+    <p class="intro">
+      Dedicated backends read your project's existing lockfiles. Without one, the generic
+      fetcher can pre-fetch arbitrary URLs, but you must create and maintain the
+      <code>artifacts.lock.yaml</code> file yourself.
+    </p>
+    <ul class="pm-grid">
+      {
+        packageManagers.map((pm) => (
+          <li class="pm">
+            <span class="pm-name">{pm.name}</span>
+            <span class="pm-ecosystem">{pm.ecosystem}</span>
+            {pm.note && <span class="pm-note">{pm.note}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="quick-start" title="Quick start">
+    <div class="prose">
+      <p>
+        Hermeto is distributed as a container image <code>ghcr.io/hermetoproject/hermeto</code>.
+        Pull the image and optionally set up an alias:
+      </p>
+      <CodeBlock code={aliasSnippet} label="hermeto alias command" />
+      <p class="steps-intro">The typical workflow has four steps:</p>
+      <ol class="steps">
+        <li>
+          <strong>Pre-fetch dependencies</strong> with <code>hermeto fetch-deps</code>. The
+          output directory contains the downloaded dependencies and a generated SBOM.
+        </li>
+        <li>
+          <strong>Generate environment variables</strong> with <code>hermeto generate-env</code>,
+          so your package manager finds the cached dependencies.
+        </li>
+        <li>
+          <strong>Inject project files</strong> with <code>hermeto inject-files</code>, which
+          applies the configuration files or lockfile adjustments some package managers need.
+        </li>
+        <li>
+          <strong>Build with network isolation</strong>, for example with
+          <code>podman build --network none</code>, mounting the output directory and the env
+          file.
+        </li>
+      </ol>
+      <p><a href={DOCS_URL}>Read the documentation</a> for the full commands and options.</p>
+    </div>
+  </Section>
+
+  <Section id="fit" title="When Hermeto fits (and when it doesn't)" alt>
+    <div class="fit-grid">
+      <div class="card">
+        <h3>Hermeto fits if your build is</h3>
+        <ul class="checklist">
+          <li>
+            <strong>Defined</strong>: dependencies are explicitly declared, typically in a
+            lockfile or equivalent input file.
+          </li>
+          <li>
+            <strong>Reproducible</strong>: every dependency, including transitive ones, is
+            pinned to an exact version.
+          </li>
+          <li>
+            <strong>Secure</strong>: when your package manager supports expected checksums,
+            they are declared so Hermeto can verify downloads.
+          </li>
+        </ul>
+        <p class="note">
+          You need a git repository with committed lockfiles and a container runtime (Podman or
+          Docker).
+        </p>
+      </div>
+      <div class="card">
+        <h3>Hermeto is not for you if</h3>
+        <p>
+          your build resolves or fetches dependencies over the network at compile time.
+          Hermeto requires all dependencies to be declared and pinned up front.
+        </p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-16) var(--space-12);
+    background: linear-gradient(var(--color-bg-alt), var(--color-bg));
+  }
+
+  .hero h1 {
+    font-size: var(--text-hero);
+    margin-bottom: var(--space-2);
+  }
+
+  .tagline {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    max-width: var(--prose-width);
+  }
+
+  .lede {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: var(--prose-width);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .intro,
+  .prose {
+    max-width: var(--prose-width);
+  }
+
+  .pm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .pm-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .pm-ecosystem {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .pm-note {
+    align-self: flex-start;
+    padding: 0 var(--space-2);
+    background: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+  }
+
+  .steps-intro {
+    margin-top: var(--space-6);
+  }
+
+  .steps {
+    padding-left: var(--space-6);
+  }
+
+  .steps li + li {
+    margin-top: var(--space-2);
+  }
+
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .checklist {
+    padding-left: var(--space-6);
+  }
+
+  .checklist li + li {
+    margin-top: var(--space-2);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

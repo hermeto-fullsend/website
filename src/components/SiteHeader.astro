@@ -1,0 +1,65 @@
+---
+import { DOCS_URL, GITHUB_URL, SITE_TITLE } from '../config';
+import { withBase } from '../utils/url';
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href={withBase('/')}>{SITE_TITLE}</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href={DOCS_URL}>Docs</a></li>
+        <li><a href={GITHUB_URL}>GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-header-bg);
+    color: var(--color-header-text);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: 3.5rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .brand {
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-header-text);
+  }
+</style>
