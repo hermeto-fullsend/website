@@ -77,8 +77,8 @@ for (const pm of packageManagers) {
         <h3>Hermetic, network-isolated builds</h3>
         <p>
           Hermeto pre-fetches the dependencies your project declares, so your container build
-          can run with the network off. The build can no longer silently pull tampered packages,
-          produce unreproducible artifacts or hide dependencies from your audit trail.
+          can run with the network off. The build cannot fetch undeclared or tampered packages,
+          which removes that source of unreproducible artifacts and audit-trail gaps.
         </p>
       </li>
       <li class="card">
