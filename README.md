@@ -1,8 +1,8 @@
 # Hermeto website
 
 > [!NOTE]
-> This is an experimental website. Its content is not official or stable
-> Hermeto documentation.
+> This website is experimental and under active development. Don't rely on its
+> content: it is not official or stable Hermeto documentation.
 
 Source for the website of [Hermeto](https://github.com/hermetoproject/hermeto),
 a CLI tool that prefetches project dependencies for hermetic container builds.
