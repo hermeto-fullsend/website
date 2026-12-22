@@ -1,0 +1,27 @@
+---
+// Site-wide notice that the website is an experiment. Rendered above the
+// header by BaseLayout.astro and at the top of every wiki page by the
+// Starlight Banner override (src/components/wiki/Banner.astro). Plain text,
+// without an alert role, so screen readers read it in order without
+// interrupting the user. Excluded from the wiki search index.
+---
+
+<div class="experimental-banner" data-pagefind-ignore>
+  <p>This is an experimental website.</p>
+</div>
+
+<style>
+  .experimental-banner {
+    padding: var(--space-2) var(--gutter);
+    background: var(--color-banner-bg);
+    color: var(--color-banner-text);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

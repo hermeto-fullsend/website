@@ -31,6 +31,8 @@ export default defineConfig({
       // New pages in src/content/docs/wiki/ appear here automatically.
       sidebar: [{ autogenerate: { directory: 'wiki' } }],
       components: {
+        // "Experimental website" notice, as on the rest of the site.
+        Banner: './src/components/wiki/Banner.astro',
         // Favicon from src/assets/logo.png, as on the main site.
         Head: './src/components/wiki/Head.astro',
         // Logo and title link back to the main site.

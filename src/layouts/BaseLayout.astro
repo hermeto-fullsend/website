@@ -1,8 +1,9 @@
 ---
-// Shared page shell: <head>, skip link, header and footer.
-// Every page (landing page, blog) should render inside it. Extra <head>
-// elements, such as a feed link, go in the "head" slot.
+// Shared page shell: <head>, skip link, experimental-site banner, header and
+// footer. Every page (landing page, blog) should render inside it. Extra
+// <head> elements, such as a feed link, go in the "head" slot.
 import '../styles/global.css';
+import ExperimentalBanner from '../components/ExperimentalBanner.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getImage } from 'astro:assets';
@@ -42,6 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <ExperimentalBanner />
     <SiteHeader />
     <main id="main" tabindex="-1">
       <slot />

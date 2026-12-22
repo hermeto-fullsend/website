@@ -113,6 +113,10 @@ See "Adding a wiki page" in `README.md` for the authoring steps.
   home), `SocialIcons.astro` (Docs link before Starlight's GitHub icon from the
   `social` option) and `Head.astro` (the main site's favicon). The main site
   header links to the wiki with `withBase('/wiki/')`.
+- **Experimental banner.** `src/components/ExperimentalBanner.astro` says the
+  site is experimental. `BaseLayout.astro` renders it above the header, and the
+  `Banner.astro` override in `src/components/wiki/` renders it at the top of
+  every wiki page (before Starlight's own frontmatter `banner`).
 - **Search.** Starlight's built-in Pagefind search. Pagefind only indexes pages
   with Starlight's `data-pagefind-body`, so results are limited to the wiki.
 - **Site-wide side effects.** Starlight's 404 route is disabled

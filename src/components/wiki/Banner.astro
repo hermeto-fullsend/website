@@ -1,0 +1,11 @@
+---
+// Starlight banner override. Shows the site-wide "experimental website" notice
+// at the top of every wiki page, as BaseLayout.astro does on the rest of the
+// site, followed by Starlight's default banner (set with the `banner`
+// frontmatter field on a page).
+import Default from '@astrojs/starlight/components/Banner.astro';
+import ExperimentalBanner from '../ExperimentalBanner.astro';
+---
+
+<ExperimentalBanner />
+<Default />
