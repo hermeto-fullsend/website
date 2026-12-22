@@ -31,6 +31,9 @@
   --color-code-text: #17232b;
   --color-badge-bg: #fdf0c9;
   --color-badge-text: #6b4300;
+  /* "Experimental website" banner above the header (7.6:1) */
+  --color-banner-bg: #fdf0c9;
+  --color-banner-text: #6b4300;
   --color-focus: #1565c0;
 
   /* Syntax highlighting in blog posts (Shiki's css-variables theme), on --color-code-bg */
@@ -99,6 +102,8 @@
     --color-code-text: #e6edf1;
     --color-badge-bg: #4a3410;
     --color-badge-text: #ffe2a8;
+    --color-banner-bg: #4a3410;
+    --color-banner-text: #ffe2a8;
     --color-focus: #90caf9;
     --astro-code-token-comment: #b3c3ce;
     --astro-code-token-keyword: #ffb85c;

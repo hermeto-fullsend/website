@@ -1,0 +1,44 @@
+---
+// Site-wide notice that the website is an experiment and its content should not
+// be relied on. Rendered above the header by BaseLayout.astro and at the top of
+// every wiki page by the Starlight Banner override
+// (src/components/wiki/Banner.astro). Plain text, without an alert role, so
+// screen readers read it in order without interrupting the user. Excluded from
+// the wiki search index.
+import { DOCS_URL } from '../config';
+---
+
+<div class="experimental-banner" data-pagefind-ignore>
+  <p>
+    <strong>This website is experimental and under active development.</strong>
+    Don't rely on its content. For Hermeto documentation, see the
+    <a href={DOCS_URL}>docs</a>.
+  </p>
+</div>
+
+<style>
+  .experimental-banner {
+    padding: var(--space-2) var(--gutter);
+    background: var(--color-banner-bg);
+    color: var(--color-banner-text);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  strong {
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  /* Keep the banner colors (AA contrast) instead of the global link colors. */
+  a,
+  a:hover {
+    color: inherit;
+  }
+</style>
