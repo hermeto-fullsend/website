@@ -128,8 +128,14 @@ See "Adding a wiki page" in `README.md` for the authoring steps.
 
 ## Deployment
 
-The site is meant to be built on every PR and deployed to GitHub Pages on
-pushes to `main`. The workflow is not part of this repository yet. Site URL
-and base path are set in `astro.config.mjs` and can be overridden with the
-`SITE_URL` and `BASE_PATH` environment variables (for example from the
-`actions/configure-pages` outputs).
+`.github/workflows/pages.yaml` builds the site on every PR and deploys it to
+GitHub Pages on pushes to `main` (and on manual runs from `main`). The
+repository's Pages source must be set to "GitHub Actions" (Settings > Pages).
+
+Site URL and base path are set in `astro.config.mjs` and can be overridden
+with the `SITE_URL` and `BASE_PATH` environment variables. The deploy build
+sets them from the `actions/configure-pages` outputs, so a custom domain needs
+no code change; PR builds use the defaults in `astro.config.mjs`.
+
+Actions in workflows are pinned to full commit SHAs with the version in a
+comment.
