@@ -1,8 +1,6 @@
 ---
 // Landing page. All copy is taken from the upstream README:
 // https://github.com/hermetoproject/hermeto/blob/main/README.md
-// The configuration card in "Why Hermeto" follows docs/configuration.md:
-// https://github.com/hermetoproject/hermeto/blob/main/docs/configuration.md
 // Do not add claims that cannot be traced to the README or the docs.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -10,7 +8,7 @@ import logo from '../assets/logo.png';
 import Button from '../components/Button.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import Section from '../components/Section.astro';
-import { DOCS_CONFIGURATION_URL, DOCS_URL, GITHUB_URL } from '../config';
+import { DOCS_URL, GITHUB_URL } from '../config';
 import { packageManagers, type PackageManager } from '../data/package-managers';
 
 const aliasSnippet = String.raw`alias hermeto='podman run \
@@ -94,31 +92,6 @@ for (const pm of packageManagers) {
         <p>
           Dependencies are fetched without running untrusted code, keeping the build supply
           chain safe.
-        </p>
-      </li>
-      <li class="card">
-        <h3>Fits your infrastructure</h3>
-        <ul class="card-list">
-          <li>
-            <strong>Your registry</strong>: pull dependencies through an artifact repository
-            manager such as Sonatype Nexus or JFrog Artifactory (bundler, cargo, gomod, npm,
-            pnpm, uv and yarn Berry).
-          </li>
-          <li>
-            <strong>Your limits</strong>: adjust HTTP timeouts, retries and the number of
-            concurrent operations.
-          </li>
-          <li>
-            <strong>Your rules</strong>: in the default <code>strict</code> mode, unmet input
-            requirements are errors. <code>--mode permissive</code> turns them into warnings,
-            but the SBOM may be incomplete.
-          </li>
-        </ul>
-        <p>
-          Set options in YAML config files or in environment variables named{' '}
-          <code>HERMETO_</code> plus <code>__</code> for nested keys, for example{' '}
-          <code class="wrap">HERMETO_GOMOD__DOWNLOAD_MAX_TRIES=10</code>. See the{' '}
-          <a href={DOCS_CONFIGURATION_URL}>configuration reference</a>.
         </p>
       </li>
     </ul>
@@ -317,34 +290,19 @@ for (const pm of packageManagers) {
     box-shadow: inset 0 4px 0 var(--color-accent);
   }
 
-  /* Four cards: one column, then two, so no card is left alone on a row. */
+  /* Three cards: one column, then three, so no card is left alone on a row. */
   .features {
     grid-template-columns: 1fr;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 56rem) {
     .features {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
   .card p:last-child {
     margin-bottom: 0;
-  }
-
-  .card-list {
-    margin: 0 0 var(--space-4);
-    padding-left: var(--space-6);
-  }
-
-  .card-list li + li {
-    margin-top: var(--space-2);
-  }
-
-  /* Long variable names may break so the card fits at 360px. */
-  .card code.wrap {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .intro,

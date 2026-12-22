@@ -8,8 +8,6 @@ export const SITE_DESCRIPTION =
 
 // The final docs URL is not settled yet. This is the only place it is defined.
 export const DOCS_URL = 'https://hermetoproject.github.io/hermeto/';
-// The docs are versioned; `latest/` is the newest release.
-export const DOCS_CONFIGURATION_URL = `${DOCS_URL}latest/configuration/`;
 
 export const GITHUB_URL = 'https://github.com/hermetoproject/hermeto';
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
