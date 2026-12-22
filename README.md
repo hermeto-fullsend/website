@@ -92,8 +92,10 @@ does not replace it: usage, installation and configuration belong in the docs.
    ```
 
 3. Run `npm run dev` and open `http://localhost:4321/website/wiki/`. The
-   sidebar is generated from the directory, so the new page appears without
-   any config change. Search results come from `npm run build` and show up
+   sidebar is generated from the directory, so a page in a group declared in
+   `astro.config.mjs` (such as `summer-of-code/`) appears without any config
+   change; a new top-level page or group needs an entry in the `sidebar`
+   option there. Search results come from `npm run build` and show up
    in `npm run preview`.
 
 Links must keep working under the base path (`/website/`). In Markdown, link
