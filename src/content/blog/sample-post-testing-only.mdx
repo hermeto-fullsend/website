@@ -1,0 +1,41 @@
+---
+# Testing placeholder: published only so the blog pages and feed can be
+# reviewed on the deployed site. Remove (or replace) it once a real post is
+# published. Copy example-post.mdx, not this file, to start a new post.
+title: Sample post (testing only)
+description: Sample post for testing the blog, not a real announcement.
+pubDate: 2026-12-22
+author: Hermeto maintainers
+---
+
+import { DOCS_URL } from '../../config';
+
+> **Testing placeholder.** This post exists only to test the blog on this
+> website. It is not a real announcement, and it will be removed once a real
+> post is published.
+
+This paragraph is filler text. It shows how a normal paragraph of a post looks,
+with **bold**, _italics_ and `inline code`, so the typography can be checked on
+the post page.
+
+A second paragraph follows the first one. It checks the spacing between
+paragraphs and how longer lines wrap on narrow screens.
+
+## A section heading
+
+The heading above is a second-level heading. A list follows:
+
+- The first item of the list.
+- The second item, with a link to the <a href={DOCS_URL}>Hermeto documentation</a>.
+- The third and last item.
+
+## A code block
+
+A fenced code block, to check syntax highlighting:
+
+```sh
+npm ci
+npm run build
+```
+
+This is the end of the sample post.
